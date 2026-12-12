@@ -47,23 +47,23 @@ int is_rotated_square_recursive(vec* side, const int r, const int c, const int d
 {
   if (depth >= 4)
   {
-    printf("Found rotated square at:\n[%d, %d]\n", r, c);
+    // printf("Found rotated square at:\n[%d, %d]\n", r, c);
     return 1;
   }
 
   if (r < 0 || r >= SIZE || c < 0 || c >= SIZE)
   {
-    printf("Not rotated square: Out of bounds at corner [%d, %d]\n", r, c);
+    // printf("Not rotated square: Out of bounds at corner [%d, %d]\n", r, c);
     return 0;
   }
 
   if (input[r][c] != '#')
   {
-    printf("Not rotated square: not a tree [%d, %d]\n", r, c);
+    // printf("Not rotated square: not a tree [%d, %d]\n", r, c);
     return 0;
   }
 
-  printf("Searching from [%d, %d]...\n", r, c);
+  // printf("Searching from [%d, %d]...\n", r, c);
 
   int next_r = r + side->row;
   int next_c = c + side->col;
@@ -71,7 +71,7 @@ int is_rotated_square_recursive(vec* side, const int r, const int c, const int d
   int result = is_rotated_square_recursive(side, next_r, next_c, depth + 1);
   if (result)
   {
-    printf("[%d, %d]\n", r, c);
+    // printf("[%d, %d]\n", r, c);
   }
   return result;
 }
